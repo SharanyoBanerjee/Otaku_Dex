@@ -56,7 +56,7 @@ To boot the system locally:
 
 ### PROJECT_TIMELINE
 - [x] **Milestone 1:** Project Setup & README (21st March)
-- [ ] **Milestone 2:** API Integration & Grid Display 
+- [x] **Milestone 2:** API Integration & Grid Display (1st April)
 - [ ] **Milestone 3:** Core Features & HOF Logic
 - [ ] **Milestone 4:** Final Submission
 
