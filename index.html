@@ -1,30 +1,210 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Otaku-Dex — Your Anime DNA</title>
-    <link rel="stylesheet" href="style.css">
-    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otaku-Dex — Your Anime DNA</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
 </head>
+
+
 <body>
-    <div class="background"></div>
-    <header>
-        <div class="logo">Otaku<span class="logo-dash">-</span>Dex</div>
-        <span class="header-badge">Your Anime DNA</span>
-    </header>
-    <section class="hero">
+
+  <div class="background"></div>
+
+  <header>
+    <div class="logo">Otaku<span class="logo-dash">-</span>Dex</div>
+    <span class="header-badge">Your Anime DNA</span>
+  </header>
+
+
+  <section class="hero">
     <p class="hero-small-text" id="hero-eyebrow">Discover · Match · Watch</p>
     <h1 class="hero-title" id="hero-title">
       Find Your<br>
       <span class="gold">Perfect Anime</span>
     </h1>
-    <div class="cards">
-      
-    </div>
+    <p class="hero-subtitle" id="hero-sub">
+      Answer 3 quick questions. We'll decode your taste,
+      build your Anime DNA, and serve your next obsession.
+    </p>
   </section>
-  
+
+
+  <div class="quiz-wrapper" id="quiz-wrapper">
+    <div class="glass-card quiz-card">
+
+      <div class="progress-bar">
+        <div class="progress-dot" id="dot-0"></div>
+        <div class="progress-dot" id="dot-1"></div>
+        <div class="progress-dot" id="dot-2"></div>
+      </div>
+
+
+      <div class="quiz-step visible" id="step-0">
+        <p class="step-label">Question 1 of 3</p>
+        <h2 class="step-question">What vibe are you feeling right now?</h2>
+        <div class="options-grid">
+          <button class="option-card" data-key="mood" data-val="hyped" onclick="pickOption(this)">
+            <span class="option-emoji">⚡</span>
+            <div class="option-title">Hyped & Pumped</div>
+            <div class="option-desc">Give me action, battles, adrenaline</div>
+          </button>
+          <button class="option-card" data-key="mood" data-val="chill" onclick="pickOption(this)">
+            <span class="option-emoji">🌙</span>
+            <div class="option-title">Chill & Cozy</div>
+            <div class="option-desc">Slice of life, heartwarming stories</div>
+          </button>
+          <button class="option-card" data-key="mood" data-val="dark" onclick="pickOption(this)">
+            <span class="option-emoji">🌑</span>
+            <div class="option-title">Dark & Cerebral</div>
+            <div class="option-desc">Psychological twists, deep themes</div>
+          </button>
+          <button class="option-card" data-key="mood" data-val="romantic" onclick="pickOption(this)">
+            <span class="option-emoji">🌸</span>
+            <div class="option-title">Romantic & Dramatic</div>
+            <div class="option-desc">Feelings, tension, butterflies</div>
+          </button>
+        </div>
+        <div class="step-buttons">
+          <button class="btn btn-gold" id="next-0" disabled onclick="goNext()">Next →</button>
+        </div>
+      </div>
+
+
+      <div class="quiz-step" id="step-1">
+        <p class="step-label">Question 2 of 3</p>
+        <h2 class="step-question">Pick a genre that pulls you in:</h2>
+        <div class="options-grid">
+          <button class="option-card" data-key="genre" data-val="1" data-label="Action" onclick="pickOption(this)">
+            <span class="option-emoji">🔥</span>
+            <div class="option-title">Action</div>
+            <div class="option-desc">Fights, power-ups, epic clashes</div>
+          </button>
+          <button class="option-card" data-key="genre" data-val="7" data-label="Mystery" onclick="pickOption(this)">
+            <span class="option-emoji">🔍</span>
+            <div class="option-title">Mystery</div>
+            <div class="option-desc">Whodunits, conspiracies, reveals</div>
+          </button>
+          <button class="option-card" data-key="genre" data-val="22" data-label="Romance" onclick="pickOption(this)">
+            <span class="option-emoji">💕</span>
+            <div class="option-title">Romance</div>
+            <div class="option-desc">Love stories with all the feelings</div>
+          </button>
+          <button class="option-card" data-key="genre" data-val="40" data-label="Psychological" onclick="pickOption(this)">
+            <span class="option-emoji">🧠</span>
+            <div class="option-title">Psychological</div>
+            <div class="option-desc">Mind games, complex characters</div>
+          </button>
+        </div>
+        <div class="step-buttons">
+          <button class="btn btn-outline" onclick="goBack()">← Back</button>
+          <button class="btn btn-gold" id="next-1" disabled onclick="goNext()">Next →</button>
+        </div>
+      </div>
+
+
+      <div class="quiz-step" id="step-2">
+        <p class="step-label">Question 3 of 3</p>
+        <h2 class="step-question">How much time can you commit?</h2>
+        <div class="options-grid">
+          <button class="option-card" data-key="length" data-val="movie" data-label="Movie Fan" onclick="pickOption(this)">
+            <span class="option-emoji">🎬</span>
+            <div class="option-title">Movie Night</div>
+            <div class="option-desc">1–2 hours, done and done</div>
+          </button>
+          <button class="option-card" data-key="length" data-val="short" data-label="Short Series" onclick="pickOption(this)">
+            <span class="option-emoji">⚡</span>
+            <div class="option-title">Short Series</div>
+            <div class="option-desc">12–13 episodes, tight story</div>
+          </button>
+          <button class="option-card" data-key="length" data-val="medium" data-label="Binge Watcher" onclick="pickOption(this)">
+            <span class="option-emoji">📺</span>
+            <div class="option-title">Medium Binge</div>
+            <div class="option-desc">24–26 episodes, classic format</div>
+          </button>
+          <button class="option-card" data-key="length" data-val="long" data-label="Marathon Mode" onclick="pickOption(this)">
+            <span class="option-emoji">🌊</span>
+            <div class="option-title">Long Journey</div>
+            <div class="option-desc">50+ episodes, full commitment</div>
+          </button>
+        </div>
+        <div class="step-buttons">
+          <button class="btn btn-outline" onclick="goBack()">← Back</button>
+          <button class="btn btn-gold" id="next-2" disabled onclick="buildDNA()">Generate My DNA ✦</button>
+        </div>
+      </div>
+
+    </div>
   </div>
+
+
+  <div id="dna-section">
+    <div class="glass-card dna-card">
+
+      <div class="dna-top-row">
+        <div>
+          <p class="dna-small-label">Your Anime DNA</p>
+          <h2 class="dna-name" id="dna-name">—</h2>
+          <div class="dna-tags" id="dna-tags"></div>
+        </div>
+        <div class="score-ring">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="6"/>
+            <circle id="ring-arc" cx="40" cy="40" r="34" fill="none" stroke="url(#ringGradient)" stroke-width="6" stroke-dasharray="213.6" stroke-dashoffset="213.6" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#f5c842"/>
+                <stop offset="100%" stop-color="#4ecdc4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="score-center-text">
+            <span class="score-number" id="score-num">0%</span>
+            <span class="score-label">Match</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dna-buttons">
+        <button class="btn btn-gold"    onclick="scrollToResults()">See My Matches ↓</button>
+        <button class="btn btn-outline" onclick="resetEverything()">Retake Quiz</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <section id="results-section">
+
+    <div class="results-top-row">
+      <h2 class="results-title">Your <span class="gold">Matches</span></h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" onclick="applyFilter('all', this)">All</button>
+        <button class="filter-btn"        onclick="applyFilter('top', this)">Top Rated</button>
+        <button class="filter-btn"        onclick="applyFilter('popular', this)">Most Popular</button>
+      </div>
+    </div>
+
+
+    <div class="anime-grid" id="anime-grid">
+      <div class="loader">
+        <div class="spinner"></div>
+        Fetching your matches...
+      </div>
+    </div>
+
+  </section>
+
+
+  <div class="toast" id="toast"></div>
+
   <script src="app.js"></script>
+
 </body>
 </html>
