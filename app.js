@@ -1,4 +1,3 @@
-
 var userAnswers = {
   mood: null,
   genre: null,
@@ -10,10 +9,9 @@ var userAnswers = {
 var currentStep = 0
 var allAnime    = []
 var shownAnime  = []
-
+var isSpinning  = false
 
 window.addEventListener('load', function() {
-  
   anime({
     targets: '#hero-eyebrow',
     opacity: [0, 1],
@@ -50,7 +48,6 @@ window.addEventListener('load', function() {
   })
 })
 
-
 function pickOption(clickedButton) {
   var key = clickedButton.dataset.key
   var allOptions = document.querySelectorAll('.option-card[data-key="' + key + '"]')
@@ -60,7 +57,6 @@ function pickOption(clickedButton) {
   })
 
   clickedButton.classList.add('selected')
-
   userAnswers[key] = clickedButton.dataset.val
 
   if (clickedButton.dataset.label) {
@@ -77,7 +73,6 @@ function pickOption(clickedButton) {
     easing: 'easeOutBack'
   })
 }
-
 
 function goNext() {
   if (currentStep >= 2) return
@@ -99,7 +94,6 @@ function goNext() {
   })
 }
 
-
 function goBack() {
   if (currentStep <= 0) return
 
@@ -120,7 +114,6 @@ function goBack() {
   })
 }
 
-
 var dnaProfiles = {
   hyped:    { action: 90, romance: 20, mystery: 40, comedy: 60, drama: 50 },
   chill:    { action: 20, romance: 55, mystery: 30, comedy: 80, drama: 60 },
@@ -134,7 +127,6 @@ var dnaNames = {
   dark:     ['Psychological Mastermind', 'Dark Aesthete', 'Cerebral Otaku'],
   romantic: ['Hopeless Romantic', 'Drama Devotee', 'Feelings Chaser']
 }
-
 
 function buildDNA() {
   if (!userAnswers.mood || !userAnswers.genre || !userAnswers.length) {
@@ -164,7 +156,6 @@ function buildDNA() {
         '<span class="tag tag-red">'   + (userAnswers.lengthLabel || userAnswers.length) + '</span>'
 
       var matchScore = 72 + Math.floor(Math.random() * 27)
-
       document.getElementById('dna-section').style.display = 'block'
 
       anime({
@@ -220,7 +211,6 @@ function animateBar(id, targetPercent) {
   })
 }
 
-
 async function fetchAnimeFromAPI() {
   var genreId = userAnswers.genre
   var grid = document.getElementById('anime-grid')
@@ -234,7 +224,6 @@ async function fetchAnimeFromAPI() {
     var response = await fetch(apiUrl)
     var data = await response.json()
     var animeList = data.data || []
-
     var filtered = animeList
 
     if (userAnswers.length === 'movie') {
@@ -261,13 +250,14 @@ async function fetchAnimeFromAPI() {
     renderAnimeCards(shownAnime)
 
     document.getElementById('results-section').style.display = 'block'
+    document.getElementById('slot-machine-section').style.display = 'block'
     anime({ targets: '#results-section', opacity: [0, 1], translateY: [30, 0], duration: 700, easing: 'easeOutExpo' })
+    anime({ targets: '#slot-machine-section', opacity: [0, 1], translateY: [30, 0], duration: 700, easing: 'easeOutExpo', delay: 200 })
 
   } catch (error) {
     grid.innerHTML = '<div class="empty-state">😔<br>Something went wrong.</div>'
   }
 }
-
 
 function renderAnimeCards(list) {
   var grid = document.getElementById('anime-grid')
@@ -281,7 +271,25 @@ function renderAnimeCards(list) {
     var malLink = 'https://myanimelist.net/anime/' + a.mal_id
     var matchPct = (72 + Math.floor(Math.random() * 27)) + '%'
 
-    html += '<div class="flip-card"><div class="flip-card-inner"><div class="card-front"><img src="' + image + '" alt="' + title + '"><span class="match-percent">' + matchPct + ' match</span><div class="card-front-overlay"><div class="anime-name">' + title + '</div><span class="anime-score-pill">★ ' + score + '</span></div></div><div class="card-back"><div><div class="back-anime-title">' + title + '</div><p class="back-synopsis">' + (a.synopsis || 'No bio') + '</p></div><div><a class="mal-link" href="' + malLink + '" target="_blank">View on MAL</a></div></div></div></div>';
+    html += '<div class="flip-card">' +
+              '<div class="flip-card-inner">' +
+                '<div class="card-front">' +
+                  '<img src="' + image + '" alt="' + title + '">' +
+                  '<span class="match-percent">' + matchPct + ' match</span>' +
+                  '<div class="card-front-overlay">' +
+                    '<div class="anime-name">' + title + '</div>' +
+                    '<span class="anime-score-pill">★ ' + score + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="card-back">' +
+                  '<div>' +
+                    '<div class="back-anime-title">' + title + '</div>' +
+                    '<p class="back-synopsis">' + (a.synopsis || 'No bio') + '</p>' +
+                  '</div>' +
+                  '<div><a class="mal-link" href="' + malLink + '" target="_blank">View on MAL</a></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
   }
 
   grid.innerHTML = html
@@ -295,7 +303,6 @@ function renderAnimeCards(list) {
     easing: 'easeOutCubic'
   })
 }
-
 
 function applyFilter(type, clickedBtn) {
   document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active') })
@@ -312,11 +319,13 @@ function applyFilter(type, clickedBtn) {
   renderAnimeCards(shownAnime)
 }
 
-
 function scrollToResults() {
   document.getElementById('results-section').scrollIntoView({ behavior: 'smooth' })
 }
 
+function scrollToSlot() {
+  document.getElementById('slot-machine-section').scrollIntoView({ behavior: 'smooth' })
+}
 
 function resetEverything() {
   userAnswers = { mood: null, genre: null, genreLabel: null, length: null, lengthLabel: null }
@@ -334,6 +343,12 @@ function resetEverything() {
 
   document.getElementById('dna-section').style.display = 'none'
   document.getElementById('results-section').style.display = 'none'
+  document.getElementById('slot-machine-section').style.display = 'none'
+
+  document.getElementById('slot-title').textContent = 'Ready?'
+  document.getElementById('slot-meta').textContent = 'Click spin to find your destiny'
+  document.getElementById('slot-img').src = 'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?q=80&w=1000&auto=format&fit=crop'
+  document.getElementById('slot-poster').classList.remove('winner')
 
   var qw = document.getElementById('quiz-wrapper')
   qw.style.display = 'block'
@@ -342,10 +357,63 @@ function resetEverything() {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-
 function showToast(message) {
   var toast = document.getElementById('toast')
   toast.textContent = message
   toast.classList.add('show')
   setTimeout(function() { toast.classList.remove('show') }, 3000)
+}
+
+async function spinSlotMachine() {
+  if (isSpinning) return;
+  if (shownAnime.length === 0) {
+    showToast('No anime loaded yet!');
+    return;
+  }
+
+  isSpinning = true;
+
+  var titleEl  = document.getElementById('slot-title');
+  var metaEl   = document.getElementById('slot-meta');
+  var imgEl    = document.getElementById('slot-img');
+  var posterEl = document.getElementById('slot-poster');
+
+  posterEl.classList.remove('winner');
+
+  var winner = shownAnime[Math.floor(Math.random() * shownAnime.length)];
+  var allTitles = shownAnime.map(function(a) { return a.title; });
+
+  var tickCount = 0;
+  var ticker = setInterval(function() {
+    titleEl.textContent = allTitles[tickCount % allTitles.length];
+    tickCount++;
+  }, 80);
+
+  await waitMs(1500);
+  clearInterval(ticker);
+
+  titleEl.textContent = winner.title;
+  metaEl.textContent  = '★ ' + (winner.score || '?') + ' · ' + (winner.episodes || '?') + ' eps · ' + (winner.year || '');
+
+  var winnerImg = (winner.images && winner.images.jpg)
+    ? (winner.images.jpg.large_image_url || winner.images.jpg.image_url)
+    : '';
+  imgEl.src = winnerImg;
+  posterEl.classList.add('winner');
+
+  anime({
+    targets: '#slot-title',
+    scale: [0.88, 1],
+    duration: 500,
+    easing: 'easeOutBack'
+  });
+
+  showToast('🎲 Fate chose: ' + winner.title.substring(0, 35));
+  isSpinning = false;
+}
+
+function waitMs(ms) {
+  return new Promise(function(resolve) {
+    setTimeout(resolve, ms);
+  });
 }

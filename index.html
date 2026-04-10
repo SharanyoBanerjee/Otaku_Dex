@@ -4,24 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Otaku-Dex — Your Anime DNA</title>
-
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
-
   <link rel="stylesheet" href="style.css">
 </head>
 
-
 <body>
-
   <div class="background"></div>
 
   <header>
     <div class="logo">Otaku<span class="logo-dash">-</span>Dex</div>
     <span class="header-badge">Your Anime DNA</span>
   </header>
-
 
   <section class="hero">
     <p class="hero-small-text" id="hero-eyebrow">Discover · Match · Watch</p>
@@ -35,16 +29,13 @@
     </p>
   </section>
 
-
   <div class="quiz-wrapper" id="quiz-wrapper">
     <div class="glass-card quiz-card">
-
       <div class="progress-bar">
         <div class="progress-dot" id="dot-0"></div>
         <div class="progress-dot" id="dot-1"></div>
         <div class="progress-dot" id="dot-2"></div>
       </div>
-
 
       <div class="quiz-step visible" id="step-0">
         <p class="step-label">Question 1 of 3</p>
@@ -75,7 +66,6 @@
           <button class="btn btn-gold" id="next-0" disabled onclick="goNext()">Next →</button>
         </div>
       </div>
-
 
       <div class="quiz-step" id="step-1">
         <p class="step-label">Question 2 of 3</p>
@@ -108,7 +98,6 @@
         </div>
       </div>
 
-
       <div class="quiz-step" id="step-2">
         <p class="step-label">Question 3 of 3</p>
         <h2 class="step-question">How much time can you commit?</h2>
@@ -139,14 +128,11 @@
           <button class="btn btn-gold" id="next-2" disabled onclick="buildDNA()">Generate My DNA ✦</button>
         </div>
       </div>
-
     </div>
   </div>
 
-
   <div id="dna-section">
     <div class="glass-card dna-card">
-
       <div class="dna-top-row">
         <div>
           <p class="dna-small-label">Your Anime DNA</p>
@@ -173,15 +159,36 @@
 
       <div class="dna-buttons">
         <button class="btn btn-gold"    onclick="scrollToResults()">See My Matches ↓</button>
+        <button class="btn btn-outline" onclick="scrollToSlot()">Fate Mode 🎲</button>
         <button class="btn btn-outline" onclick="resetEverything()">Retake Quiz</button>
       </div>
-
     </div>
   </div>
 
+  <section id="slot-machine-section" style="display: none;">
+    <div class="glass-card slot-card">
+      <div class="slot-header">
+        <h2 class="slot-main-title">Wheel of <span class="gold">Fate</span></h2>
+        <p class="slot-subtitle">Can't decide? Let the universe choose your next obsession.</p>
+      </div>
+      <div class="slot-display">
+        <div id="slot-poster" class="slot-poster">
+          <img id="slot-img" src="https://static.vecteezy.com/system/resources/thumbnails/065/760/026/small/cool-anime-boy-profile-portraits-logo-vector.jpg" alt="Fate">
+        </div>
+        <div class="slot-info">
+          <h2 id="slot-title">Ready?</h2>
+          <p id="slot-meta">Click spin to find your destiny</p>
+        </div>
+      </div>
+      <div class="slot-footer">
+        <button class="btn btn-gold btn-lg" onclick="spinSlotMachine()">
+          <span class="btn-icon">🎲</span> Spin the Wheel
+        </button>
+      </div>
+    </div>
+  </section>
 
-  <section id="results-section">
-
+  <section id="results-section" style="display: none;">
     <div class="results-top-row">
       <h2 class="results-title">Your <span class="gold">Matches</span></h2>
       <div class="filter-buttons">
@@ -191,20 +198,15 @@
       </div>
     </div>
 
-
     <div class="anime-grid" id="anime-grid">
       <div class="loader">
         <div class="spinner"></div>
         Fetching your matches...
       </div>
     </div>
-
   </section>
 
-
   <div class="toast" id="toast"></div>
-
   <script src="app.js"></script>
-
 </body>
 </html>

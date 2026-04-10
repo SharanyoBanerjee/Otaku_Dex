@@ -11,7 +11,6 @@ body {
   min-height: 100vh;
 }
 
-
 .background {
   position: fixed;
   top: 0; left: 0;
@@ -45,6 +44,7 @@ header {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
 .logo-dash {
   color: #ff6b6b;
   -webkit-text-fill-color: #ff6b6b;
@@ -68,6 +68,7 @@ header {
   position: relative;
   z-index: 1;
 }
+
 .hero-small-text {
   font-size: 0.75rem;
   letter-spacing: 4px;
@@ -75,12 +76,14 @@ header {
   color: #f5c842;
   margin-bottom: 14px;
 }
+
 .hero-title {
   font-family: 'Bebas Neue', sans-serif;
   font-size: clamp(3rem, 10vw, 7rem);
   line-height: 0.95;
   letter-spacing: 2px;
 }
+
 .hero-title .gold {
   color: #f5c842;
 }
@@ -94,7 +97,6 @@ header {
   margin-inline: auto;
   line-height: 1.6;
 }
-
 
 .glass-card {
   background: rgba(255,255,255,0.05);
@@ -110,16 +112,17 @@ header {
   position: relative;
   z-index: 1;
 }
+
 .quiz-card {
   padding: 36px;
 }
-
 
 .progress-bar {
   display: flex;
   gap: 8px;
   margin-bottom: 28px;
 }
+
 .progress-dot {
   height: 4px;
   flex: 1;
@@ -127,14 +130,15 @@ header {
   background: rgba(255,255,255,0.1);
   transition: background 0.4s;
 }
+
 .progress-dot.active {
   background: #f5c842;
 }
 
-
 .quiz-step {
   display: none;
 }
+
 .quiz-step.visible {
   display: block;
 }
@@ -146,6 +150,7 @@ header {
   color: #f5c842;
   margin-bottom: 8px;
 }
+
 .step-question {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 2rem;
@@ -159,6 +164,7 @@ header {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
 .option-card {
   padding: 16px;
   border: 1px solid rgba(255,255,255,0.1);
@@ -170,11 +176,13 @@ header {
   color: #f0ede6;
   width: 100%;
 }
+
 .option-card:hover {
   border-color: rgba(245,200,66,0.5);
   background: rgba(245,200,66,0.08);
   transform: translateY(-2px);
 }
+
 .option-card.selected {
   border-color: #f5c842;
   background: rgba(245,200,66,0.15);
@@ -185,10 +193,12 @@ header {
   display: block;
   margin-bottom: 6px;
 }
+
 .option-title {
   font-weight: 600;
   font-size: 0.95rem;
 }
+
 .option-desc {
   font-size: 0.78rem;
   color: rgba(240,237,230,0.5);
@@ -201,7 +211,6 @@ header {
   justify-content: flex-end;
   margin-top: 24px;
 }
-
 
 .btn {
   display: inline-flex;
@@ -216,31 +225,35 @@ header {
   border: none;
   transition: all 0.25s ease;
 }
+
 .btn-gold {
   background: #f5c842;
   color: #0a0a0f;
 }
+
 .btn-gold:hover {
   background: #ffd85e;
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(245,200,66,0.3);
 }
+
 .btn-gold:disabled {
   opacity: 0.4;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
 }
+
 .btn-outline {
   background: transparent;
   color: rgba(240,237,230,0.6);
   border: 1px solid rgba(255,255,255,0.15);
 }
+
 .btn-outline:hover {
   border-color: rgba(245,200,66,0.5);
   color: #f5c842;
 }
-
 
 #dna-section {
   max-width: 720px;
@@ -250,12 +263,14 @@ header {
   position: relative;
   z-index: 1;
 }
+
 .dna-card {
   padding: 36px;
   border-color: rgba(245,200,66,0.25);
   position: relative;
   overflow: hidden;
 }
+
 .dna-card::after {
   content: 'DNA';
   font-family: 'Bebas Neue', sans-serif;
@@ -276,6 +291,7 @@ header {
   gap: 16px;
   flex-wrap: wrap;
 }
+
 .dna-small-label {
   font-size: 0.68rem;
   letter-spacing: 3px;
@@ -283,6 +299,7 @@ header {
   color: #f5c842;
   margin-bottom: 6px;
 }
+
 .dna-name {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 2.2rem;
@@ -296,6 +313,7 @@ header {
   gap: 8px;
   margin-top: 12px;
 }
+
 .tag {
   padding: 4px 12px;
   border-radius: 999px;
@@ -303,6 +321,7 @@ header {
   font-weight: 600;
   letter-spacing: 1px;
 }
+
 .tag-teal { background: rgba(78,205,196,0.15); color: #4ecdc4; border: 1px solid rgba(78,205,196,0.3); }
 .tag-gold { background: rgba(245,200,66,0.12); color: #f5c842; border: 1px solid rgba(245,200,66,0.3); }
 .tag-red { background: rgba(255,107,107,0.12); color: #ff6b6b; border: 1px solid rgba(255,107,107,0.3); }
@@ -313,9 +332,11 @@ header {
   position: relative;
   flex-shrink: 0;
 }
+
 .score-ring svg {
   transform: rotate(-90deg);
 }
+
 .score-center-text {
   position: absolute;
   inset: 0;
@@ -324,12 +345,14 @@ header {
   align-items: center;
   justify-content: center;
 }
+
 .score-number {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.4rem;
   color: #f5c842;
   line-height: 1;
 }
+
 .score-label {
   font-size: 0.55rem;
   color: rgba(240,237,230,0.4);
@@ -337,13 +360,13 @@ header {
   text-transform: uppercase;
 }
 
-
 .bar-item {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
 }
+
 .bar-track {
   width: 100%;
   height: 6px;
@@ -351,12 +374,14 @@ header {
   border-radius: 999px;
   overflow: hidden;
 }
+
 .bar-fill {
   height: 100%;
   border-radius: 999px;
   width: 0%;
   transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
 }
+
 .bar-fill.action { background: linear-gradient(90deg, #f5c842, #fff8c0); }
 .bar-fill.romance { background: linear-gradient(90deg, #ff6b6b, #ffb6c1); }
 .bar-fill.mystery { background: linear-gradient(90deg, #a78bfa, #c4b5fd); }
@@ -377,7 +402,6 @@ header {
   flex-wrap: wrap;
 }
 
-
 #results-section {
   max-width: 1080px;
   margin: 0 auto 60px;
@@ -395,11 +419,13 @@ header {
   flex-wrap: wrap;
   gap: 12px;
 }
+
 .results-title {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 2rem;
   letter-spacing: 2px;
 }
+
 .results-title .gold {
   color: #f5c842;
 }
@@ -409,6 +435,7 @@ header {
   gap: 8px;
   flex-wrap: wrap;
 }
+
 .filter-btn {
   padding: 6px 16px;
   border-radius: 999px;
@@ -420,6 +447,7 @@ header {
   cursor: pointer;
   transition: all 0.25s ease;
 }
+
 .filter-btn:hover, .filter-btn.active {
   border-color: #f5c842;
   color: #f5c842;
@@ -432,12 +460,12 @@ header {
   gap: 16px;
 }
 
-
 .flip-card {
   height: 290px;
   perspective: 1000px;
   cursor: pointer;
 }
+
 .flip-card-inner {
   position: relative;
   width: 100%;
@@ -445,6 +473,7 @@ header {
   transform-style: preserve-3d;
   transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
 }
+
 .flip-card:hover .flip-card-inner {
   transform: rotateY(180deg);
 }
@@ -456,15 +485,18 @@ header {
   border-radius: 14px;
   overflow: hidden;
 }
+
 .card-back {
   transform: rotateY(180deg);
 }
+
 .card-front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+
 .card-front-overlay {
   position: absolute;
   bottom: 0; left: 0; right: 0;
@@ -481,6 +513,7 @@ header {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
 .anime-score-pill {
   display: inline-flex;
   align-items: center;
@@ -493,6 +526,7 @@ header {
   border-radius: 999px;
   margin-top: 5px;
 }
+
 .match-percent {
   position: absolute;
   top: 8px; right: 8px;
@@ -515,6 +549,7 @@ header {
   padding: 14px;
   justify-content: space-between;
 }
+
 .back-anime-title {
   font-family: 'Bebas Neue', sans-serif;
   font-size: 1.05rem;
@@ -522,6 +557,7 @@ header {
   color: #f5c842;
   margin-bottom: 6px;
 }
+
 .back-synopsis {
   font-size: 0.72rem;
   line-height: 1.5;
@@ -539,6 +575,7 @@ header {
   flex-wrap: wrap;
   margin-top: 8px;
 }
+
 .chip {
   font-size: 0.65rem;
   padding: 3px 8px;
@@ -564,10 +601,10 @@ header {
   text-transform: uppercase;
   transition: background 0.2s;
 }
+
 .mal-link:hover {
   background: rgba(245,200,66,0.2);
 }
-
 
 .loader {
   display: flex;
@@ -578,6 +615,7 @@ header {
   color: rgba(240,237,230,0.45);
   font-size: 0.9rem;
 }
+
 .spinner {
   width: 20px;
   height: 20px;
@@ -586,6 +624,7 @@ header {
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
+
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
@@ -595,11 +634,11 @@ header {
   padding: 60px;
   color: rgba(240,237,230,0.45);
 }
+
 .empty-state .big-emoji {
   font-size: 3rem;
   margin-bottom: 10px;
 }
-
 
 .toast {
   position: fixed;
@@ -616,11 +655,11 @@ header {
   opacity: 0;
   transition: all 0.4s ease;
 }
+
 .toast.show {
   transform: translateY(0);
   opacity: 1;
 }
-
 
 @media (max-width: 580px) {
   header { padding: 14px 16px; }
@@ -628,4 +667,98 @@ header {
   .options-grid { grid-template-columns: 1fr; }
   .anime-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
   .quiz-card, .dna-card { padding: 20px; }
+}
+
+#slot-machine-section {
+  max-width: 720px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.slot-card {
+  padding: 40px;
+  border-color: rgba(245, 200, 66, 0.3);
+  text-align: center;
+}
+
+.slot-main-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.slot-subtitle {
+  font-size: 0.9rem;
+  color: rgba(240, 237, 230, 0.5);
+  margin-bottom: 30px;
+}
+
+.slot-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.slot-poster {
+  width: 140px;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  flex-shrink: 0;
+}
+
+.slot-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slot-poster.winner {
+  border-color: #f5c842;
+  box-shadow: 0 0 30px rgba(245, 200, 66, 0.6);
+  transform: scale(1.05);
+}
+
+.slot-info {
+  text-align: left;
+  flex: 1;
+}
+
+#slot-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+  color: #f5c842;
+}
+
+#slot-meta {
+  font-size: 0.85rem;
+  color: rgba(240, 237, 230, 0.6);
+  letter-spacing: 0.5px;
+}
+
+.btn-lg {
+  padding: 14px 32px;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 580px) {
+  .slot-display {
+    flex-direction: column;
+    text-align: center;
+  }
+  .slot-info {
+    text-align: center;
+  }
 }
