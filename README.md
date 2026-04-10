@@ -58,7 +58,7 @@ To boot the system locally:
 - [x] **Milestone 1:** Project Setup & README (21st March)
 - [x] **Milestone 2:** API Integration & Grid Display (1st April)
 - [x] **Milestone 3:** Core Features & HOF Logic (8th April)
-- [ ] **Milestone 4:** Final Submission
+- [x] **Milestone 4:** Final Submission (10th April)
 
 ---
 
